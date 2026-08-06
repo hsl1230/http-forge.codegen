@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.9 - 2026-07-10
+
+### Changed
+
+- **Family configuration/path convention alignment** — documentation and integration references now consistently use the `.http-forge/` layout (`.http-forge/http-forge.config.json`, `.http-forge/assets`, `.http-forge/.cache`).
+
 ## 0.1.7 - 2026-07-06
 
 ### Changed
