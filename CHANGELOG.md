@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Updated the runtime `glob` dependency to `^14.0.9`, which resolves patched `minimatch` 11.x and clears the `glob`/`minimatch` security advisories for consumers.
+- Refreshed the dev toolchain (`esbuild` 0.28.2, `rimraf` 6.1.5, `vitest` 4.1.12) with an `esbuild` override so `tsup` shares the patched binary; `npm audit` is clean for the package.
 
 ## 0.1.11 - 2026-12-17
 
