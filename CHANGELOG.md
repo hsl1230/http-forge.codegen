@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.12 - 2026-12-18
+
+### Changed
+
+- Updated the runtime `glob` dependency to `^14.0.9`, which resolves patched `minimatch` 11.x and clears the `glob`/`minimatch` security advisories for consumers.
+
+## 0.1.11 - 2026-12-17
+
+### Changed
+
+- Refreshed the dependency lockfile (esbuild, rollup, and transitive dev dependencies) within existing ranges.
+
+## 0.1.10 - 2026-09-21
+
+### Changed
+
+- Added `"ignoreDeprecations": "5.0"` to `tsconfig.json` so builds pass under newer TypeScript releases.
+
 ## 0.1.9 - 2026-07-10
 
 ### Changed
