@@ -2,6 +2,14 @@
   "name": "@http-forge/codegen",
   "version": "0.1.12",
   "description": "HTTP Forge Code Generator - Generate typed API clients from collections",
+  "homepage": "https://hsl1230.github.io/http-forge/docs/codegen.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hsl1230/http-forge.codegen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hsl1230/http-forge.codegen/issues"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

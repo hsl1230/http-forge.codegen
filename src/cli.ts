@@ -28,20 +28,33 @@ if (process.stdout.isTTY === false) {
 const program = new Command();
 
 const LEGACY_NOTICE =
-    'Notice: "http-forge-codegen" is a legacy command alias. Prefer "http-forge generate" via @http-forge/cli for the unified HTTP Forge CLI experience.';
+    'http-forge-codegen is a legacy CLI alias. The recommended command is "http-forge generate client --input <collections> --out <clients>" via @http-forge/cli.';
 
 let printedLegacyNotice = false;
 
 function printLegacyNotice(): void {
     if (printedLegacyNotice) return;
     printedLegacyNotice = true;
-    console.error(`[DEPRECATED] ${LEGACY_NOTICE}`);
+    console.error(`Notice: ${LEGACY_NOTICE}`);
+}
+
+function readPackageVersion(): string {
+    try {
+        const packageJsonPath = path.resolve(__dirname, '..', 'package.json');
+        const fs = require('fs') as typeof import('fs');
+        if (fs.existsSync(packageJsonPath)) {
+            return JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8')).version || '0.0.0';
+        }
+    } catch {
+        // fall through to manifest-independent fallback
+    }
+    return '0.0.0';
 }
 
 program
     .name('http-forge-codegen')
-    .description('Generate typed TypeScript API clients from HTTP Forge collections')
-    .version('0.1.0')
+    .description('Generate typed TypeScript API clients from HTTP Forge collections (legacy alias of "http-forge generate client")')
+    .version(readPackageVersion())
     .requiredOption('-i, --input <path>', 'Input directory containing collections')
     .requiredOption('-o, --output <path>', 'Output directory for generated files')
     .option('-r, --request <path>', 'Generate single request (e.g., forgerock-login/login-request)')

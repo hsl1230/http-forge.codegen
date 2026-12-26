@@ -1,6 +1,9 @@
 # @http-forge/codegen — Full Guide
 
-## Integration With HTTP Forge Family
+## Integration With the HTTP Forge Family
+
+- [Playwright guide](https://hsl1230.github.io/http-forge/docs/playwright.html) · [Codegen docs](https://hsl1230.github.io/http-forge/docs/codegen.html) · [CLI guide](https://hsl1230.github.io/http-forge/docs/cli-standalone.html)
+- [NPM: @http-forge/codegen](https://www.npmjs.com/package/@http-forge/codegen) · [NPM: @http-forge/playwright](https://www.npmjs.com/package/@http-forge/playwright)
 
 | Component | Role |
 |---|---|
@@ -14,9 +17,8 @@
 
 1. Author and validate requests in the HTTP Forge VS Code extension.
 2. Commit the workspace (collections + environments) to Git.
-3. Generate typed client functions using either:
-    - `npx http-forge-codegen --input ./collections --output ./api-clients`, or
-    - `http-forge generate --input ./collections --output ./api-clients` (through `@http-forge/cli`).
+3. Generate typed client functions with the family CLI:
+    - `http-forge generate client --input ./collections --out ./api-clients` (through `@http-forge/cli`).
 4. Import generated clients into Playwright tests, backed by `@http-forge/playwright` runtime.
 5. Execute via `@playwright/test` locally or through HTTP Forge CLI in CI/CD.
 
@@ -37,7 +39,7 @@ export interface GetUserOptions extends BaseRequestContext<GetUserHeaders>, Base
 
 export async function getUser(options: GetUserOptions): Promise<GetUserTypedResponse> {
     const { request, env } = options;
-    const url = env.buildUrl('{{baseUrl}}/users/:userId', { params: options.params });
+    const url = env.resolve('{{baseUrl}}/users/{{userId}}');
     return request.get(url) as Promise<GetUserTypedResponse>;
 }
 ```
@@ -48,47 +50,47 @@ export async function getUser(options: GetUserOptions): Promise<GetUserTypedResp
 
 ```bash
 # Generate all collections
-npx http-forge-codegen --input ./collections --output ./api-clients
+http-forge generate client --input ./collections --out ./api-clients
 
 # Generate a single collection
-npx http-forge-codegen -i ./collections -o ./api-clients -c forgerock-login
+http-forge generate client -i ./collections -o ./api-clients -c forgerock-login
 
 # Generate a single request
-npx http-forge-codegen -i ./collections -o ./api-clients -r forgerock-login/login-request
+http-forge generate client -i ./collections -o ./api-clients -r forgerock-login/login-request
 
 # Overwrite existing generated files
-npx http-forge-codegen -i ./collections -o ./api-clients --overwrite
+http-forge generate client -i ./collections -o ./api-clients --overwrite
 
 # Generate only type definitions
-npx http-forge-codegen -i ./collections -o ./api-clients --types-only
+http-forge generate client -i ./collections -o ./api-clients --types-only
 
 # Skip barrel file updates for single request/collection generation
-npx http-forge-codegen -i ./collections -o ./api-clients -r forgerock-login/login-request --no-barrel
+http-forge generate client -i ./collections -o ./api-clients -r forgerock-login/login-request --no-barrel
 ```
 
 ### Generate Via HTTP Forge CLI
 
 ```bash
-http-forge generate --input ./collections --output ./api-clients
-http-forge generate --input ./collections --output ./api-clients --collection forgerock-login
-http-forge generate --input ./collections --output ./api-clients --request forgerock-login/login-request
-http-forge generate --input ./collections --output ./api-clients --overwrite --types-only
+http-forge generate client --input ./collections --out ./api-clients
+http-forge generate client --input ./collections --out ./api-clients --collection forgerock-login
+http-forge generate client --input ./collections --out ./api-clients --request forgerock-login/login-request
+http-forge generate client --input ./collections --out ./api-clients --overwrite --types-only
 ```
 
 ### Migration from http-forge-codegen
 
-`http-forge-codegen` is still available as a legacy alias, but `http-forge generate` is the recommended command.
+`http-forge-codegen` is still available as a legacy alias, but `http-forge generate client` is the recommended command.
 
-- `npx http-forge-codegen -i ./collections -o ./api-clients` → `http-forge generate -i ./collections -o ./api-clients`
-- `npx http-forge-codegen -i ./collections -o ./api-clients -c forgerock-login` → `http-forge generate -i ./collections -o ./api-clients -c forgerock-login`
-- `npx http-forge-codegen -i ./collections -o ./api-clients -r forgerock-login/login-request` → `http-forge generate -i ./collections -o ./api-clients -r forgerock-login/login-request`
+- `npx http-forge-codegen -i ./collections -o ./api-clients` → `http-forge generate client -i ./collections -o ./api-clients`
+- `npx http-forge-codegen -i ./collections -o ./api-clients -c forgerock-login` → `http-forge generate client -i ./collections -o ./api-clients -c forgerock-login`
+- `npx http-forge-codegen -i ./collections -o ./api-clients -r forgerock-login/login-request` → `http-forge generate client -i ./collections -o ./api-clients -r forgerock-login/login-request`
 
 ### CLI Options
 
 | Flag | Description |
 |---|---|
 | `-i, --input <path>` | Input directory containing collection source files (required) |
-| `-o, --output <path>` | Output directory for generated files (required) |
+| `-o, --out <path>` | Output directory for generated files (required; `--output` is also accepted) |
 | `-r, --request <path>` | Generate a single request by path (e.g., `collection/request`) |
 | `-c, --collection <name>` | Generate a single collection |
 | `--overwrite` | Overwrite existing files (default: `false`) |

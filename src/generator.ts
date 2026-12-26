@@ -347,7 +347,10 @@ export interface CollectionOptions {
  * Convert kebab-case or snake_case to camelCase
  */
 function toCamelCase(str: string): string {
-    return str.replace(/[-_](.)/g, (_, c) => c.toUpperCase());
+    const camel = str.replace(/[-_\s]+(.)/g, (_, c) => c.toUpperCase()).replace(/[^A-Za-z0-9_$]/g, '');
+    if (!camel) return '_request';
+    // Identifiers cannot start with a digit (for example a folder named "01-orders").
+    return /^[A-Za-z_$]/.test(camel) ? camel : `_${camel}`;
 }
 
 /**
